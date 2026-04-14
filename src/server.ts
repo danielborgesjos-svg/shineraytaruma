@@ -30,8 +30,16 @@ const upload = multer({ storage });
 
 app.use(cors());
 app.use(express.json());
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
-app.use(express.static(path.join(__dirname, '../public')));
+
+// Resolve caminhos absolutos para produção
+const publicPath = path.resolve(__dirname, '../public');
+const uploadsPath = path.resolve(__dirname, '../uploads');
+
+app.use('/uploads', express.static(uploadsPath));
+app.use(express.static(publicPath));
+
+// Health check para monitoramento de infra
+app.get('/api/health', (req, res) => { res.json({ status: 'OK', timestamp: new Date(), env: process.env.NODE_ENV }); });
 
 // --- MIDDLEWARE AUTH ---
 const authenticateToken = (req: any, res: any, next: any) => {
@@ -262,4 +270,6 @@ app.delete('/api/admin/users/:id', authenticateToken, async (req, res) => {
   }
 });
 
-app.listen(PORT, () => { console.log(`🚀 Shineray Elite Arquitetura 360 UP at ${PORT}`); });
+app.listen(Number(PORT), '0.0.0.0', () => { 
+  console.log(`🚀 Shineray Elite Arquitetura 360 UP at 0.0.0.0:${PORT}`); 
+});
