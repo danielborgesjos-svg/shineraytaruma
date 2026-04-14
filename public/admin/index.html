@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Management | CRM Shineray</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#E30613; --secondary:#111; --bg:#F4F6F9; --white:#FFF; --text:#333; --border:#EEE; --shadow:0 10px 30px rgba(0,0,0,0.03); }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; }
+        
+        .sidebar { width:260px; background:white; border-right:1px solid var(--border); padding:40px 20px; position:fixed; height:100vh; z-index:100; }
+        .logo { text-align:center; margin-bottom:50px; }
+        .logo img { height:45px; }
+        nav ul { list-style:none; }
+        nav ul li { margin-bottom:8px; }
+        nav ul li a { display:flex; align-items:center; padding:12px 18px; color:#6C757D; text-decoration:none; border-radius:12px; transition:0.3s; font-weight:500; cursor:pointer; }
+        nav ul li a i { margin-right:15px; width:20px; text-align:center; }
+        nav ul li a:hover, nav ul li a.active { background:var(--primary); color:white; box-shadow:0 8px 20px rgba(227,6,19,0.2); }
+        
+        .main { margin-left:260px; flex:1; padding:50px; }
+        .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:40px; }
+        .card { background:white; border-radius:24px; padding:30px; box-shadow:var(--shadow); margin-bottom:30px; border:1px solid #F0F0F0; }
+        
+        .stat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-bottom:30px; }
+        .stat-card { background:white; padding:25px; border-radius:20px; display:flex; align-items:center; gap:15px; border:1px solid #EEE; }
+        .stat-card i { font-size:24px; color:var(--primary); }
+        .stat-card .val { font-size:24px; font-weight:800; }
+        .stat-card p { font-size:12px; color:#6C757D; text-transform:uppercase; }
+
+        table { width:100%; border-collapse:collapse; }
+        th { text-align:left; padding:15px 20px; color:#6C757D; font-size:11px; text-transform:uppercase; border-bottom:2px solid var(--border); }
+        td { padding:15px 20px; border-bottom:1px solid var(--border); font-size:14px; }
+        .tag { padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
+        .tag-wpp { background:#E8F5E9; color:#2E7D32; }
+        .tag-type { background:#F3E5F5; color:#7B1FA2; }
+
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000; align-items:center; justify-content:center; }
+        .modal-content { background:white; padding:40px; border-radius:30px; width:90%; max-width:800px; max-height:90vh; overflow-y:auto; }
+        .btn { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; font-weight:700; transition:0.3s; }
+        .btn-add { background:var(--primary); color:white; }
+        .inp { width:100%; padding:12px; border:1px solid #EEE; border-radius:10px; margin-bottom:15px; outline:none; background:#F9FAFB; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo"><img src="https://i.imgur.com/Kl1aTWj.png"></div>
+        <nav>
+            <ul>
+                <li><a class="active" onclick="show('dash', this)"><i class="fas fa-chart-pie"></i> Início</a></li>
+                <li><a onclick="show('stock', this)"><i class="fas fa-motorcycle"></i> Estoque</a></li>
+                <li><a onclick="show('cats', this)"><i class="fas fa-tags"></i> Categorias</a></li>
+                <li><a onclick="show('leads', this)"><i class="fas fa-address-book"></i> Leads (CRM)</a></li>
+                <li><a onclick="show('config', this)"><i class="fas fa-sliders-h"></i> Ajustes Home</a></li>
+                <li><a onclick="logout()" style="margin-top:40px; color:var(--primary);"><i class="fas fa-power-off"></i> Sair</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main">
+        <div id="section-dash">
+            <div class="header"><h1>Visão do Negócio</h1></div>
+            <div class="stat-grid" id="dash-stats"></div>
+            <div class="card"><h3>Últimos Leads</h3><table style="margin-top:15px;"><thead><tr><th>Data/Hora</th><th>Nome</th><th>Assunto</th></tr></thead><tbody id="dash-leads-mini"></tbody></table></div>
+        </div>
+
+        <div id="section-stock" style="display:none;">
+            <div class="header"><h1>Gestão de Estoque</h1><button class="btn btn-add" onclick="vModal()">NOVA MOTO</button></div>
+            <div class="card"><table><thead><tr><th>MOTO</th><th>PREÇO</th><th>CAT</th><th>AÇÕES</th></tr></thead><tbody id="v-list"></tbody></table></div>
+        </div>
+
+        <div id="section-cats" style="display:none;">
+            <div class="header"><h1>Categorias de Filtro</h1><button class="btn btn-add" onclick="cModal()">NOVA CATEGORIA</button></div>
+            <div class="card"><table><thead><tr><th>NOME</th><th>SLUG</th><th>AÇÕES</th></tr></thead><tbody id="c-list"></tbody></table></div>
+        </div>
+
+        <div id="section-leads" style="display:none;">
+            <div class="header"><h1>Gestão CRM Leads</h1></div>
+            <div class="card">
+                <table id="leads-table">
+                    <thead><tr><th>DATA/HORA</th><th>CLIENTE</th><th>CONTATO</th><th>INTERESSE</th><th>CATEGORIA</th><th>AÇÕES</th></tr></thead>
+                    <tbody id="l-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="section-config" style="display:none;">
+            <div class="header"><h1>Ajustes de Vitrine</h1></div>
+            <div class="card">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                    <div><label>VÍDEO HERO (URL)</label><input id="cfg-video" class="inp" type="text" placeholder="https://youtube.com/embed/..."></div>
+                    <div><label>MOTO EM DESTAQUE</label><select id="cfg-hero-id" class="inp"></select></div>
+                </div>
+                <button class="btn btn-add" onclick="saveConfig()">SALVAR CONFIGURAÇÕES</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MOTO -->
+    <div class="modal" id="modal-veh">
+        <div class="modal-content">
+            <h2>Gestão de Motocicleta</h2>
+            <form id="f-veh">
+                <input type="hidden" id="v-id">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                    <input id="v-tit" class="inp" placeholder="Modelo" required>
+                    <input id="v-pre" class="inp" placeholder="Preço" required>
+                    <select id="v-cat" class="inp"></select>
+                    <input id="v-ins" class="inp" placeholder="Parcelamento (Ex: 48x de R$ 545)">
+                </div>
+                <p style="font-size:12px; color:#999; margin-bottom:10px;">URL da Imagem Padrão: https://i.imgur.com/VuBE5KW.png</p>
+                <div style="display:flex; justify-content:flex-end; gap:10px;"><button type="button" class="btn" onclick="closeM()">FECHAR</button><button type="submit" class="btn btn-add">SALVAR MOTO</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CAT -->
+    <div class="modal" id="modal-cat">
+        <div class="modal-content" style="max-width:400px;">
+            <h2>Categoria</h2>
+            <input id="c-nam" class="inp" placeholder="Nome da Categoria">
+            <button class="btn btn-add" style="width:100%;" onclick="saveCat()">SALVAR</button>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('shineray_token');
+        if (!token) window.location.href = '/admin/login.html';
+
+        async function api(url, opts = {}) {
+            const r = await fetch(url, { ...opts, headers: { ...opts.headers, 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' } });
+            if (r.status === 401) logout();
+            return r.json();
+        }
+
+        function show(id, el) {
+            document.querySelectorAll('.main > div').forEach(d => d.style.display = 'none');
+            document.getElementById('section-' + id).style.display = 'block';
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            if(el) el.classList.add('active');
+            load(id);
+        }
+
+        async function load(id) {
+            if(id === 'dash') {
+                const st = await api('/api/admin/stats');
+                document.getElementById('dash-stats').innerHTML = `
+                    <div class="stat-card"><i class="fas fa-motorcycle"></i><div><div class="val">${st.vehiclesCount}</div><p>Motos no Site</p></div></div>
+                    <div class="stat-card"><i class="fas fa-user-check"></i><div><div class="val">${st.leadsCount}</div><p>Total de Leads</p></div></div>
+                `;
+                document.getElementById('dash-leads-mini').innerHTML = st.latestLeads.map(l => `<tr><td>${new Date(l.createdAt).toLocaleDateString()}</td><td>${l.name}</td><td>${l.type} - ${l.moto}</td></tr>`).join('');
+            } else if(id === 'stock') {
+                const [b, c] = await Promise.all([fetch('/api/vehicles').then(r=>r.json()), fetch('/api/categories').then(r=>r.json())]);
+                document.getElementById('v-list').innerHTML = b.map(x=>`<tr><td><b>${x.title}</b></td><td>${x.price}</td><td>${x.category}</td><td><button class="btn" style="background:#EEE;" onclick="vEdit('${x.id}')">EDITAR</button></td></tr>`).join('');
+                document.getElementById('v-cat').innerHTML = c.map(x=>`<option value="${x.slug}">${x.name}</option>`).join('');
+            } else if(id === 'cats') {
+                const c = await api('/api/admin/categories');
+                document.getElementById('c-list').innerHTML = c.map(x=>`<tr><td>${x.name}</td><td>${x.slug}</td><td><button class="btn" style="background:#EEE;" onclick="cDel('${x.id}')">REMOVER</button></td></tr>`).join('');
+            } else if(id === 'leads') {
+                const l = await api('/api/admin/leads');
+                document.getElementById('l-list').innerHTML = l.map(x=> {
+                    const dt = new Date(x.createdAt);
+                    return `<tr>
+                        <td><b>${dt.toLocaleDateString()}</b><br>${dt.toLocaleTimeString()}</td>
+                        <td>${x.name}</td>
+                        <td style="color:var(--primary); font-weight:700;">${x.phone}</td>
+                        <td>${x.moto}</td>
+                        <td><span class="tag tag-type">${x.type}</span></td>
+                        <td><a href="https://wa.me/55${x.phone.replace(/[^\d]/g,'')}" target="_blank" class="tag tag-wpp">ABRIR WPP</a></td>
+                    </tr>`;
+                }).join('');
+            } else if(id === 'config') {
+                const [b, cfg] = await Promise.all([fetch('/api/vehicles').then(r=>r.json()), fetch('/api/config').then(r=>r.json())]);
+                document.getElementById('cfg-hero-id').innerHTML = b.map(x=>`<option value="${x.id}">${x.title}</option>`).join('');
+                if(cfg.hero_video_url) document.getElementById('cfg-video').value = cfg.hero_video_url;
+                if(cfg.hero_vehicle_id) document.getElementById('cfg-hero-id').value = cfg.hero_vehicle_id;
+            }
+        }
+
+        function vModal() { document.getElementById('v-id').value=''; document.getElementById('f-veh').reset(); document.getElementById('modal-veh').style.display='flex'; load('stock'); }
+        async function vEdit(id) {
+            const bikes = await fetch('/api/vehicles').then(r=>r.json());
+            const b = bikes.find(x=>x.id===id);
+            document.getElementById('v-id').value = b.id;
+            document.getElementById('v-tit').value = b.title;
+            document.getElementById('v-pre').value = b.price;
+            document.getElementById('v-cat').value = b.category;
+            document.getElementById('v-ins').value = b.installmentPrice || '';
+            document.getElementById('modal-veh').style.display='flex';
+        }
+
+        document.getElementById('f-veh').onsubmit = async (e) => {
+            e.preventDefault();
+            const payload = {
+                id: document.getElementById('v-id').value || undefined,
+                title: document.getElementById('v-tit').value, price: document.getElementById('v-pre').value,
+                category: document.getElementById('v-cat').value, installmentPrice: document.getElementById('v-ins').value,
+                images: JSON.stringify(['https://i.imgur.com/VuBE5KW.png']), specs: '{}',
+                cc: '150cc', yearManufacture: '2025', yearModel: '2026', km: '0 km', fuel: 'Gasolina', color: 'Preto'
+            };
+            await api('/api/admin/vehicles', { method:'POST', body: JSON.stringify(payload) });
+            closeM(); load('stock');
+        };
+
+        function cModal() { document.getElementById('c-nam').value=''; document.getElementById('modal-cat').style.display='flex'; }
+        async function saveCat() {
+            await api('/api/admin/categories', { method:'POST', body: JSON.stringify({ name: document.getElementById('c-nam').value }) });
+            closeM(); load('cats');
+        }
+        async function cDel(id) { if(confirm('Remover categoria?')) { await api('/api/admin/categories/'+id, { method:'DELETE' }); load('cats'); } }
+
+        async function saveConfig() {
+            const d = { 
+                hero_video_url: document.getElementById('cfg-video').value, 
+                hero_vehicle_id: document.getElementById('cfg-hero-id').value 
+            };
+            await api('/api/admin/config', { method:'POST', body: JSON.stringify(d) });
+            alert('Configs Salvas!');
+        }
+
+        function closeM() { document.querySelectorAll('.modal').forEach(m=>m.style.display='none'); }
+        function logout() { localStorage.clear(); window.location.href='/admin/login.html'; }
+        load('dash');
+    </script>
+</body>
+</html>

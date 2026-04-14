@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Vehicle {
+  id              String   @id @default(uuid())
+  title           String
+  price           String   // R$ 24.990,00
+  installmentPrice String?  // Ex: "48 X R$ 545,00"
+  oldPrice        String?  // R$ 25.999,00
+  yearManufacture String   // 2026
+  yearModel       String   // 2027
+  km              String   // 0 km
+  fuel            String   // Gasolina
+  color           String   // Branco
+  cc              String   // 198,1cc
+  delivery        String   @default("Sim")
+  location        String   @default("Curitiba, PR")
+  category        String   // street, scooter, trail, custom, sport
+  images          String   // JSON array string: ["url1", "url2"]
+  specs           String?  // JSON string: {"Câmbio": "6 marchas", ...}
+  tag             String?  // Ex: "Mega Oferta", "Lançamento"
+  stockStatus     String   @default("Em estoque") // Em estoque, Sob encomenda, Esgotado
+  isOffer         Boolean  @default(false)
+  isFeatured      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Category {
+  id    String @id @default(uuid())
+  name  String @unique
+  slug  String @unique
+}
+
+model SiteConfig {
+  id    String @id @default(uuid())
+  key   String @unique // logo, banner_offer_text, featured_car_id, cta_wpp
+  value String // JSON value or raw string
+}
+
+model Lead {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String
+  email     String?
+  moto      String?
+  proposal  String?
+  type      String   // proposta, pecas, financiamento
+  message   String?
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id       String @id @default(uuid())
+  username String @unique
+  password String
+}

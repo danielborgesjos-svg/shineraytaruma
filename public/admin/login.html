@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sider | Shineray Elite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center; background:#F8F9FA; font-family:'Outfit',sans-serif; color:#1A1A1A; }
+        .login-card { background:white; padding:50px; border-radius:30px; width:100%; max-width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.05); text-align:center; border:1px solid #EEE; }
+        .logo { margin-bottom:40px; }
+        .logo img { height:60px; }
+        h1 { font-size:22px; margin-bottom:30px; font-weight:700; color:#000; letter-spacing:1px; }
+        .group { text-align:left; margin-bottom:20px; }
+        .group label { display:block; margin-bottom:8px; font-size:13px; font-weight:600; color:#6C757D; text-transform:uppercase; }
+        .group input { width:100%; padding:15px; background:#F8F9FA; border:1px solid #EEE; border-radius:12px; outline:none; transition:0.3s; font-size:16px; }
+        .group input:focus { border-color:#E30613; background:white; box-shadow:0 0 0 4px rgba(227,6,19,0.05); }
+        .btn { width:100%; padding:15px; background:#E30613; color:white; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; transition:0.3s; margin-top:10px; box-shadow:0 4px 15px rgba(227,6,19,0.2); }
+        .btn:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(227,6,19,0.3); }
+        #msg { color:#E30613; margin-top:20px; font-size:14px; display:none; }
+        footer { position:fixed; bottom:30px; font-size:12px; color:#AAA; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="logo"><img src="https://i.imgur.com/Kl1aTWj.png"></div>
+        <h1>ELITE ACCESS</h1>
+        <form id="f">
+            <div class="group"><label>E-mail Corporativo</label><input type="text" id="u" placeholder="exemplo@shineray.com.br" required></div>
+            <div class="group"><label>Senha de Acesso</label><input type="password" id="p" placeholder="••••••••" required></div>
+            <button type="submit" class="btn">ENTRAR NO SISTEMA</button>
+            <div id="msg">Credenciais inválidas ou acesso negado.</div>
+        </form>
+    </div>
+    <footer>ELITE 360 • SHINERAY TARUMÃ</footer>
+
+    <script>
+        if (localStorage.getItem('shineray_token')) window.location.href = '/admin/index.html';
+        document.getElementById('f').onsubmit = async (e) => {
+            e.preventDefault();
+            const r = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: document.getElementById('u').value, password: document.getElementById('p').value })
+            });
+            if (r.ok) {
+                const d = await r.json();
+                localStorage.setItem('shineray_token', d.token);
+                window.location.href = '/admin/index.html';
+            } else {
+                document.getElementById('msg').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>

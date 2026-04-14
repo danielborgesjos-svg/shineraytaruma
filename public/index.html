@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shineray Tarumã | Elite 360</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary:#E30613; --secondary:#111; --accent:#F8F9FA; --text:#1A1A1A; 
+            --text-light:#6C757D; --white:#FFF; --shadow:0 15px 40px rgba(0,0,0,0.06);
+            --header-height: 80px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; scroll-behavior:smooth; }
+        body { background:var(--white); color:var(--text); line-height:1.6; }
+        .container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+        
+        header { background:rgba(255,255,255,0.98); backdrop-filter:blur(10px); position:fixed; width:100%; top:0; z-index:1000; border-bottom:1px solid #EEE; }
+        .header-container { display:flex; justify-content:space-between; align-items:center; height: var(--header-height); }
+        .logo img { height:50px; cursor:pointer; }
+        nav { display:flex; align-items:center; gap:25px; }
+        nav ul { display:flex; list-style:none; }
+        nav ul li { margin-left:15px; }
+        nav ul li a { color:var(--text); text-decoration:none; font-weight:700; font-size:14px; transition:0.3s; padding:5px 10px; border-radius:8px; }
+        nav ul li a:hover { color:var(--primary); background:rgba(227,6,19,0.05); }
+        
+        .header-socials { display:flex; gap:12px; border-left:1px solid #EEE; padding-left:15px; margin-left:10px; }
+        .header-socials a { color:var(--text); font-size:18px; transition:0.3s; }
+        .header-socials a:hover { color:var(--primary); transform:translateY(-2px); }
+        
+        .btn-call { background:var(--primary); color:white; padding:12px 25px; border-radius:100px; text-decoration:none; font-weight:700; font-size:13px; box-shadow:0 4px 15px rgba(227,6,19,0.2); }
+
+        .banner-top { margin-top:var(--header-height); width:100%; height:75vh; overflow:hidden; position:relative; background:#000; }
+        .banner-top iframe { position:absolute; top:50%; left:50%; width:100vw; height:56.25vw; min-height:100vh; min-width:177.77vh; transform:translate(-50%,-50%); opacity:0.6; pointer-events:none; }
+        .banner-content { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:white; z-index:10; width:90%; max-width:900px; }
+        .banner-content h1 { font-size:62px; font-weight:800; text-transform:uppercase; text-shadow:0 10px 40px rgba(0,0,0,0.8); letter-spacing:1px; }
+
+        .hero-split { padding:100px 0; background:var(--white); border-bottom:1px solid #EEE; }
+        .hero-container { display:grid; grid-template-columns:1.2fr 0.8fr; gap:60px; align-items:center; }
+        .hero-img img { width:100%; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
+        .hero-info .tag { color:var(--primary); font-weight:800; font-size:18px; margin-bottom:10px; display:block; text-transform:uppercase; letter-spacing:1px; }
+        .hero-info h2 { font-size:54px; font-weight:800; line-height:1.1; margin-bottom:15px; }
+        .hero-info .installment { font-size:42px; font-weight:800; color:var(--primary); }
+        .badges { display:flex; gap:12px; margin:30px 0; }
+        .badge { padding:10px 18px; border-radius:12px; font-weight:700; font-size:13px; display:flex; align-items:center; gap:8px; border:1px solid #EEE; box-shadow:var(--shadow); }
+        .badge-yellow { background:#FFCC00; color:#000; }
+
+        .catalogue { padding:120px 0; background:var(--accent); }
+        .products { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:40px; }
+        .card { background:white; border-radius:30px; border:1px solid #F0F0F0; overflow:hidden; transition:0.4s; cursor:pointer; }
+        .card:hover { transform:translateY(-12px); box-shadow:var(--shadow); }
+        .card-img { height:300px; background:#F8F9FA; display:flex; align-items:center; justify-content:center; padding:40px; }
+        .card-img img { max-width:100%; max-height:100%; object-fit:contain; transition:0.5s; }
+        .card-info { padding:30px; text-align:center; }
+        .card-info h3 { font-size:24px; font-weight:800; margin-bottom:8px; }
+        .card-price { color:var(--primary); font-size:26px; font-weight:800; }
+
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:2000; overflow-y:auto; }
+        .close-modal { position:fixed; top:25px; right:25px; width:45px; height:45px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; z-index:2100; box-shadow:0 10px 20px rgba(0,0,0,0.1); }
+        
+        .detail-wrapper { max-width:1250px; margin:80px auto; padding:0 40px; }
+        .product-hero { display:grid; grid-template-columns:1.2fr 0.8fr; gap:80px; }
+        .gallery-main { width:100%; background:var(--accent); border-radius:40px; padding:60px; box-shadow: inset 0 0 40px rgba(0,0,0,0.02); }
+        .gallery-main img { width:100%; max-height:500px; object-fit:contain; }
+        .thumbs { display:flex; gap:12px; margin-top:20px; }
+        .thumb { width:90px; height:90px; border-radius:15px; background:var(--accent); cursor:pointer; padding:12px; border:2px solid transparent; transition:0.3s; }
+        .thumb.active, .thumb:hover { border-color:var(--primary); background:white; transform:scale(1.05); }
+        .thumb img { width:100%; height:100%; object-fit:contain; }
+
+        .specs-dashboard { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin:35px 0; }
+        .spec-card { background:var(--accent); padding:20px; border-radius:20px; text-align:center; border:1px solid #EEE; transition:0.3s; }
+        .spec-card:hover { transform:translateY(-5px); border-color:var(--primary); background:white; }
+        .spec-card b { display:block; font-size:18px; margin-top:5px; }
+        .spec-card span { font-size:11px; color:#999; text-transform:uppercase; font-weight:800; }
+        
+        .spec-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #F0F0F0; font-size:15px; }
+        .spec-row b { color:var(--text-light); font-weight:500; }
+
+        .action-bar { position:fixed; bottom:0; left:0; width:100%; background:white; padding:18px 40px; border-top:1px solid #EEE; display:flex; gap:20px; z-index:100; box-shadow:0 -10px 30px rgba(0,0,0,0.05); }
+        .btn-act { flex:1; padding:20px; border-radius:15px; border:none; font-weight:800; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:12px; transition:0.3s; }
+        .btn-act:hover { transform:scale(1.02); }
+
+        @media (max-width:968px) {
+            nav { display:none; }
+            .product-hero, .hero-container { grid-template-columns:1fr; gap:40px; }
+            .banner-content h1 { font-size:42px; }
+            .detail-wrapper { margin:40px auto; padding:0 20px; }
+            .specs-dashboard { grid-template-columns:repeat(2, 1fr); }
+            .action-bar { padding:15px 20px; }
+            .btn-act span { display:none; }
+        }
+
+        footer { background:var(--secondary); color:#DDD; padding:100px 0 40px; }
+        .footer-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:60px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo" onclick="home()"><img src="https://i.imgur.com/Kl1aTWj.png" alt="Shineray Tarumã"></div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#" onclick="home()">INÍCIO</a></li>
+                    <li><a href="#catalogue">MOTOS</a></li>
+                    <li><a href="#" onclick="openMenuModal('peças')">PEÇAS</a></li>
+                    <li><a href="#" onclick="openMenuModal('financiamento')" style="color:var(--primary);">FINANCIAMENTO</a></li>
+                    <li><a href="/admin/login.html" style="background:#F4F4F4; border-radius:100px; padding:8px 20px;"><i class="fas fa-lock"></i> PAINEL</a></li>
+                </ul>
+                <div class="header-socials">
+                    <a href="https://wa.me/554132063909"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://instagram.com/shineraytaruma"><i class="fab fa-instagram"></i></a>
+                </div>
+            </nav>
+            <a href="tel:4132063909" class="btn-call"><i class="fas fa-phone-alt"></i> (41) 3206-3909</a>
+        </div>
+    </header>
+
+    <div id="site-home">
+        <section class="banner-top" id="top-banner-view"></section>
+        <section class="hero-split"><div class="container hero-container" id="hero-dynamic"></div></section>
+        
+        <div class="container" style="margin-top:-60px; position:relative; z-index:100;">
+            <div style="background:white; padding:40px; border-radius:30px; box-shadow:0 30px 80px rgba(0,0,0,0.12); border:1px solid #F0F0F0;">
+                <div style="display:grid; grid-template-columns:1fr 1fr 0.6fr; gap:25px;">
+                    <div class="search-group"><select id="s-cat" style="width:100%; padding:18px; border-radius:15px; border:1px solid #DDD; font-size:15px;"><option value="">Todas Categorias</option></select></div>
+                    <div class="search-group"><select id="s-mod" style="width:100%; padding:18px; border-radius:15px; border:1px solid #DDD; font-size:15px;"><option value="">Todos os Modelos</option></select></div>
+                    <button onclick="search()" style="background:var(--primary); color:white; border:none; border-radius:15px; font-weight:800; font-size:16px; cursor:pointer; transition:0.3s; box-shadow:0 10px 20px rgba(227,6,19,0.2);">BUSCAR AGORA</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="catalogue" id="catalogue">
+            <div class="container">
+                <h2 style="margin-bottom:50px; font-weight:800; font-size:32px; text-transform:uppercase; border-left:8px solid var(--primary); padding-left:25px; letter-spacing:1px;">Estoque Elite 360</h2>
+                <div class="products" id="product-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="modal-app">
+        <div class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></div>
+        <div id="modal-body-content"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="https://i.imgur.com/Kl1aTWj.png" style="height:55px; filter:brightness(0) invert(1); margin-bottom:30px;">
+                    <p>Referência em atendimento e qualidade Shineray no PR. Tecnologia e liberdade ao seu alcance.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Categorias</h4>
+                    <ul id="f-cats"></ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Financiamento</h4>
+                    <ul>
+                        <li><a href="#" onclick="openMenuModal('financiamento')">Simular Parcela</a></li>
+                        <li><a href="#" onclick="openMenuModal('consorcio')">Plano Consórcio</a></li>
+                        <li><a href="#" onclick="openMenuModal('entrada')">Entrada Facilitada</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" style="text-align:right;">
+                    <h4>Curitiba, PR</h4>
+                    <p><i class="fab fa-whatsapp"></i> (41) 3206-3909</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Tarumã, Curitiba</p>
+                </div>
+            </div>
+            <div style="margin-top:80px; text-align:center; padding-top:40px; border-top:1px solid rgba(255,255,255,0.05); color:#666; font-size:14px;">
+                &copy; 2026 Shineray Tarumã Elite. CRM Integrated.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let bikes = [];
+        let config = {};
+
+        async function init() {
+            try {
+                const [bRes, catRes, cfgRes] = await Promise.all([
+                    fetch('/api/vehicles'), fetch('/api/categories'), fetch('/api/config')
+                ]);
+                const rawBikes = await bRes.json();
+                bikes = rawBikes.map(b => ({
+                    ...b,
+                    images: typeof b.images === 'string' ? JSON.parse(b.images) : b.images,
+                    specs: typeof b.specs === 'string' ? JSON.parse(b.specs) : (b.specs || {})
+                }));
+                config = await cfgRes.json();
+                
+                renderBanner();
+                renderHero();
+                renderList(bikes);
+
+                const cats = await catRes.json();
+                const catS = document.getElementById('s-cat');
+                const fCats = document.getElementById('f-cats');
+                cats.forEach(c => {
+                    catS.innerHTML += `<option value="${c.slug}">${c.name}</option>`;
+                    fCats.innerHTML += `<li><a href="#catalogue">${c.name}</a></li>`;
+                });
+                const modS = document.getElementById('s-mod');
+                [...new Set(bikes.map(k=>k.title))].forEach(m=>modS.innerHTML+=`<option value="${m}">${m}</option>`);
+            } catch(e) { console.error('Elite Sync Error:', e); }
+        }
+
+        function renderBanner() {
+            const vid = config.hero_video_url || 'https://www.youtube.com/embed/pRl4BPGV-WA';
+            document.getElementById('top-banner-view').innerHTML = `
+                <iframe src="${vid}?autoplay=1&mute=1&loop=1&playlist=${vid.split('/').pop()}&controls=0" frameborder="0"></iframe>
+                <div class="banner-content">
+                    <h1>${config.top_banner_title || 'MEGA OFERTA SHINERAY'}</h1>
+                    <p style="font-size:24px; font-weight:300; margin-top:15px; letter-spacing:2px;">O MELHOR NEGÓCIO DE CURITIBA</p>
+                    <a href="#catalogue" class="btn-call" style="padding:22px 60px; font-size:18px; margin-top:40px; display:inline-block;">VER ESTOQUE</a>
+                </div>
+            `;
+        }
+
+        function renderHero() {
+            const b = bikes.find(x => x.id === config.hero_vehicle_id) || bikes[0];
+            if(!b) return;
+            document.getElementById('hero-dynamic').innerHTML = `
+                <div class="hero-img"><img src="${b.images[0]}"></div>
+                <div class="hero-info">
+                    <span class="tag">DESTAQUE DA SEMANA</span>
+                    <h2>${b.title}</h2>
+                    <div class="installment">${b.installmentPrice || 'Consulte'}</div>
+                    <div class="badges">
+                        <div class="badge badge-yellow"><i class="fas fa-star"></i> ${config.hero_badge_entry || 'MEGA OFERTA'}</div>
+                        <div class="badge"><i class="fas fa-shield-alt"></i> ${config.hero_badge_warranty || '3 ANOS GARANTIA'}</div>
+                    </div>
+                    <button class="btn-call" style="width:100%; padding:22px; font-size:17px;" onclick="showDetail('${b.id}')">SOLICITAR CONDIÇÃO ESPECIAL</button>
+                </div>
+            `;
+        }
+
+        function renderList(list) {
+            document.getElementById('product-list').innerHTML = list.map(b => `
+                <div class="card" onclick="showDetail('${b.id}')">
+                    <div class="card-img"><img src="${b.images[0]}"></div>
+                    <div class="card-info">
+                        <h3>${b.title}</h3>
+                        <div class="card-price">${b.price}</div>
+                        <p style="margin-top:15px; font-size:12px; font-weight:800; color:#AAA; text-transform:uppercase;">Ver Detalhes Técnicos <i class="fas fa-chevron-right"></i></p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showDetail(id) {
+            const b = bikes.find(x => x.id === id);
+            const specsEntries = Object.entries(b.specs);
+
+            document.getElementById('modal-body-content').innerHTML = `
+                <div class="detail-wrapper">
+                    <div class="product-hero">
+                        <div>
+                            <div class="gallery-main"><img src="${b.images[0]}" id="main-view"></div>
+                            <div class="thumbs">
+                                ${b.images.map(img => `<div class="thumb" onclick="document.getElementById('main-view').src='${img}'"><img src="${img}"></div>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <span style="color:var(--primary); font-weight:800; font-size:14px; text-transform:uppercase;">${b.category}</span>
+                            <h1 style="color:var(--text); letter-spacing:-1px; margin-top:5px;">${b.title}</h1>
+                            <div style="font-size:42px; font-weight:800; color:var(--primary); margin:20px 0;">${b.price}</div>
+                            
+                            <div class="specs-dashboard">
+                                <div class="spec-card"><i class="fas fa-cog"></i><b>${b.cc}</b><span>Motor</span></div>
+                                <div class="spec-card"><i class="fas fa-tachometer-alt"></i><b>${b.km}</b><span>Km</span></div>
+                                <div class="spec-card"><i class="fas fa-calendar-alt"></i><b>${b.yearModel}</b><span>Ano</span></div>
+                            </div>
+
+                            <div style="margin-top:40px;">
+                                <h3 style="margin-bottom:20px; border-bottom:2px solid #F0F0F0; padding-bottom:10px; font-weight:800;">FICHA TÉCNICA</h3>
+                                ${specsEntries.map(([k,v]) => `<div class="spec-row"><b>${k}</b><span>${v}</span></div>`).join('')}
+                            </div>
+                            
+                            <div style="background:var(--accent); padding:40px; border-radius:30px; margin-top:40px; border:1px solid #EEE;">
+                                <h3 style="margin-bottom:20px;">Negociar agora</h3>
+                                <form onsubmit="hLead(event, '${b.title}', 'proposta')">
+                                    <input type="text" id="l-name" placeholder="Nome Completo" style="width:100%; padding:18px; margin-bottom:15px; border-radius:12px; border:1px solid #DDD;" required>
+                                    <input type="text" id="l-phone" placeholder="WhatsApp" style="width:100%; padding:18px; margin-bottom:15px; border-radius:12px; border:1px solid #DDD;" required>
+                                    <button class="btn-act" style="width:100%; background:var(--primary); color:white;">SOLICITAR PROPOSTA</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <button class="btn-act" style="background:#25D366; color:white;" onclick="window.open('https://wa.me/554132063909')"><i class="fab fa-whatsapp"></i> <span>WHATSAPP</span></button>
+                    <button class="btn-act" style="background:var(--secondary); color:white;" onclick="openMenuModal('financiamento')"><i class="fas fa-piggy-bank"></i> <span>FINANCIAMENTO</span></button>
+                    <button class="btn-act" style="background:var(--primary); color:white;" onclick="document.getElementById('l-name').focus()"><i class="fas fa-edit"></i> <span>PROPOSTA</span></button>
+                </div>
+            `;
+            document.getElementById('modal-app').style.display='block';
+            document.body.style.overflow='hidden';
+        }
+
+        async function hLead(e, moto, type) {
+            e.preventDefault();
+            const payload = { name: document.getElementById('l-name').value, phone: document.getElementById('l-phone').value, moto, type };
+            await fetch('/api/leads', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+            alert('Recebemos sua solicitação! Entraremos em contato via WhatsApp.'); closeModal();
+        }
+
+        function openMenuModal(tipo) {
+            document.getElementById('modal-body-content').innerHTML = `
+                <div class="detail-wrapper" style="max-width:600px;">
+                    <div style="background:var(--accent); padding:60px; border-radius:40px; text-align:center; border:1px solid #EEE;">
+                        <div style="width:70px; height:70px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 30px; font-size:24px; color:var(--primary); border:1px solid #EEE;"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <h2 style="text-transform:uppercase; font-size:28px; font-weight:800; margin-bottom:15px;">Solicitar ${tipo}</h2>
+                        <p style="margin-bottom:40px; color:#666;">Preencha os dados abaixo e receba uma simulação personalizada em minutos.</p>
+                        <form onsubmit="hLead(event, '-', '${tipo}')">
+                            <input type="text" placeholder="Seu Nome" id="l-name" style="width:100%; padding:20px; border-radius:15px; border:1px solid #DDD; margin-bottom:20px; font-size:16px;" required>
+                            <input type="text" placeholder="Seu WhatsApp" id="l-phone" style="width:100%; padding:20px; border-radius:15px; border:1px solid #DDD; margin-bottom:30px; font-size:16px;" required>
+                            <button class="btn-act" style="width:100%; background:var(--primary); color:white; border-radius:15px; padding:22px; font-size:18px;">ENVIAR SOLICITAÇÃO</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-app').style.display='block';
+            document.body.style.overflow='hidden';
+        }
+
+        async function search() {
+            const cat = document.getElementById('s-cat').value;
+            const q = document.getElementById('s-mod').value;
+            const res = await fetch(`/api/vehicles?category=${cat}&q=${q}`);
+            const data = await res.json();
+            renderList(data.map(b=>({...b, images: JSON.parse(b.images)})));
+        }
+
+        function closeModal() { document.getElementById('modal-app').style.display='none'; document.body.style.overflow='auto'; }
+        function home() { window.scrollTo(0,0); closeModal(); }
+        init();
+    </script>
+</body>
+</html>
